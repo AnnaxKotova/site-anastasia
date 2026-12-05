@@ -6,7 +6,7 @@ import authorPhoto from './assets/photo-anastasiia.png';
 import marinaCover from './assets/cover-marina-before.png';
 import doctorCover from './assets/cover-pozvonite_doktoru.png';
 
-const books=[{id:1,title:'«Позвоните доктору»',type:'из сборника «Парижские истории»',description:'О зависимости от мнений, норм, отношений и собственных эмоций.',price:'4,99 €',excerpt:'Героиня оказывается внутри пространства собственных ожиданий — и постепенно учится слышать себя.',cover:'ДОКТОР …'},{id:2,title:'«Марина до …»',type:'Роман · книга первая трилогии',description:'О зависимости от мнений, норм, отношений и собственных эмоций.',price:'490 ₽',excerpt:'Героиня оказывается внутри пространства собственных ожиданий — и постепенно учится слышать себя.',cover:'МАРИНА\nДО …'}];
+const books=[{id:1,title:'«Позвоните доктору»',type:'из сборника «Парижские истории»',description:'О зависимости от мнений, норм, отношений и собственных эмоций.',price:'4,99 €',excerpt:'Героиня оказывается внутри пространства собственных ожиданий — и постепенно учится слышать себя.',cover:'ДОКТОР …'},{id:2,title:'«Марина до …»',type:'Роман · книга первая трилогии',description:'О зависимости от мнений, норм, отношений и собственных эмоций.',price:'15,99 €',excerpt:'Героиня оказывается внутри пространства собственных ожиданий — и постепенно учится слышать себя.',cover:'МАРИНА\nДО …'}];
 const events=[{date:'18',month:'октября',time:'19:00',title:'Творческий вечер «Марина до …»',place:'Театральное пространство, Париж',text:'Презентация книги с чтением отрывков и беседой с автором.'},{date:'02',month:'ноября',time:'18:30',title:'Творческая встреча',place:'Париж',text:'Разговор о литературе, эмиграции и новых авторских проектах.'}];
 const fade={hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:.65}}};
 
@@ -117,14 +117,7 @@ function App(){
     в моём Instagram-профиле.
   </p>
 
-  <blockquote className="author-manifesto">
-    Этот сайт — для тех, кто когда-либо любил, терял, ошибался, собирал себя
-    по атомам, но продолжал идти вперёд, оставаясь даже на коленях.
-    Это для несомненно сломленных.
-    <br /><br />
-    Потому что литература для меня — не способ убежать от жизни,
-    а способ прожить её честно.
-  </blockquote>
+
 
 </div>
    <div className="actions"><button className="btn primary" onClick={()=>go('books')}>Книги</button><button className="btn ghost" onClick={()=>go('events')}>Мероприятия</button></div></div><div className="hero-photo"><div className="photo-placeholder"><img src={authorPhoto} alt="Анастасия Алексеевна" /></div></div></section>
