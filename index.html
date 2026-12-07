@@ -38,16 +38,41 @@
 
   <meta name="theme-color" content="#f8f5f0" />
 
-  <script type="application/ld+json">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Анастасия Наинфа",
-  "alternateName": "Анастасия Алексеевна",
-  "url": "https://annaparis.fr/",
-  "jobTitle": ["Писатель", "Поэт"],
-  "sameAs": [
-    "https://www.instagram.com/annanainfa/"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://annaparis.fr/#author",
+      "name": "Анастасия Наинфа",
+      "alternateName": "Анастасия Алексеевна",
+      "url": "https://annaparis.fr/",
+      "jobTitle": ["Писатель", "Поэт"],
+      "sameAs": [
+        "https://www.instagram.com/annanainfa/"
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://annaparis.fr/#book-doctor",
+      "name": "Позвоните доктору",
+      "author": {
+        "@id": "https://annaparis.fr/#author"
+      },
+      "inLanguage": "ru",
+      "description": "Один день из жизни человека, который почти ничего не просит."
+    },
+    {
+      "@type": "Book",
+      "@id": "https://annaparis.fr/#book-marina",
+      "name": "Марина до кокаина",
+      "author": {
+        "@id": "https://annaparis.fr/#author"
+      },
+      "inLanguage": "ru",
+      "description": "О зависимости от мнений, норм, отношений и собственных эмоций."
+    }
   ]
 }
 </script>
