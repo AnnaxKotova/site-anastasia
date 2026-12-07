@@ -7,15 +7,15 @@ import marinaCover from './assets/cover-marina-before.png';
 import doctorCover from './assets/cover-pozvonite_doktoru.png';
 
 const books=[{id:1,title:'«Позвоните доктору»',type:'из сборника «Парижские истории»',description:'Один день из жизни человека, который почти ничего не просит. .',price:'4,99 €',excerpt:'Боль не имеет пола.',cover:'ДОКТОР …'},{id:2,title:'«Марина до …»',type:'Роман · книга первая трилогии',description:'О зависимости от мнений, норм, отношений и собственных эмоций.',price:'15,99 €',excerpt:'Героиня оказывается внутри пространства собственных ожиданий — и постепенно учится слышать себя.',cover:'МАРИНА\nДО …'}];
-const booksSchema = {
-  "@context": "https://schema.org",
-  "@graph": books.map((book) => ({
-    "@type": "Book",
-    "name": book.title,
-    "description": book.description,
-    "inLanguage": "ru"
-  }))
-};
+// const booksSchema = {
+//   "@context": "https://schema.org",
+//   "@graph": books.map((book) => ({
+//     "@type": "Book",
+//     "name": book.title,
+//     "description": book.description,
+//     "inLanguage": "ru"
+//   }))
+// };
 const events=[{date:'18',month:'октября',time:'19:00',title:'Творческий вечер «Марина до …»',place:'Театральное пространство, Париж',text:'Презентация книги с чтением отрывков и беседой с автором.'},{date:'02',month:'ноября',time:'18:30',title:'Творческая встреча',place:'Париж',text:'Разговор о литературе, эмиграции и новых авторских проектах.'}];
 const fade={hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:.65}}};
 
@@ -24,12 +24,12 @@ function App(){
  const go=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenu(false)};
 return (
   <div className="site">
-    <script
+    {/* <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(booksSchema)
       }}
-    />
+    /> */}
   <header className="header"><a className="logo" onClick={()=>go('top')}>Анастасия<br/><span>Алексеевна</span></a><button className="burger" onClick={()=>setMenu(!menu)} aria-label="Меню">☰</button><nav className={menu?'nav open':'nav'}>{[['about','Обо мне'],['books','Книги'],['events','Мероприятия'],['gallery','Галерея'],['contact','Контакты']].map(([id,t])=><button key={id} onClick={()=>go(id)}>{t}</button>)}</nav><button className="nav-cta" onClick={()=>go('books')}>Книги</button></header>
   <main id="top">
    <section className="hero"><div className="hero-copy"><p className="eyebrow">ЛИТЕРАТУРНОЕ ПРОСТРАНСТВО АВТОРА</p><motion.h1 initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.8}}>Анастасия<br/><i>Алексеевна</i></motion.h1><p className="lead">Писатель · поэт · автор сценариев<br/>и театральных проектов</p><blockquote>«Читайте. Слушайте. Приходите в театр.<br/>Оставайтесь в этой истории.»</blockquote>
