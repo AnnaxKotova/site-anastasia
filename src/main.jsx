@@ -7,13 +7,29 @@ import marinaCover from './assets/cover-marina-before.png';
 import doctorCover from './assets/cover-pozvonite_doktoru.png';
 
 const books=[{id:1,title:'«Позвоните доктору»',type:'из сборника «Парижские истории»',description:'Один день из жизни человека, который почти ничего не просит. .',price:'4,99 €',excerpt:'Боль не имеет пола.',cover:'ДОКТОР …'},{id:2,title:'«Марина до …»',type:'Роман · книга первая трилогии',description:'О зависимости от мнений, норм, отношений и собственных эмоций.',price:'15,99 €',excerpt:'Героиня оказывается внутри пространства собственных ожиданий — и постепенно учится слышать себя.',cover:'МАРИНА\nДО …'}];
+const booksSchema = {
+  "@context": "https://schema.org",
+  "@graph": books.map((book) => ({
+    "@type": "Book",
+    "name": book.title,
+    "description": book.description,
+    "inLanguage": "ru"
+  }))
+};
 const events=[{date:'18',month:'октября',time:'19:00',title:'Творческий вечер «Марина до …»',place:'Театральное пространство, Париж',text:'Презентация книги с чтением отрывков и беседой с автором.'},{date:'02',month:'ноября',time:'18:30',title:'Творческая встреча',place:'Париж',text:'Разговор о литературе, эмиграции и новых авторских проектах.'}];
 const fade={hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:.65}}};
 
 function App(){
  const [menu,setMenu]=useState(false), [book,setBook]=useState(null), [form,setForm]=useState(false), [sent,setSent]=useState(false);
  const go=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenu(false)};
- return <div className="site">
+return (
+  <div className="site">
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(booksSchema)
+      }}
+    />
   <header className="header"><a className="logo" onClick={()=>go('top')}>Анастасия<br/><span>Алексеевна</span></a><button className="burger" onClick={()=>setMenu(!menu)} aria-label="Меню">☰</button><nav className={menu?'nav open':'nav'}>{[['about','Обо мне'],['books','Книги'],['events','Мероприятия'],['gallery','Галерея'],['contact','Контакты']].map(([id,t])=><button key={id} onClick={()=>go(id)}>{t}</button>)}</nav><button className="nav-cta" onClick={()=>go('books')}>Книги</button></header>
   <main id="top">
    <section className="hero"><div className="hero-copy"><p className="eyebrow">ЛИТЕРАТУРНОЕ ПРОСТРАНСТВО АВТОРА</p><motion.h1 initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.8}}>Анастасия<br/><i>Алексеевна</i></motion.h1><p className="lead">Писатель · поэт · автор сценариев<br/>и театральных проектов</p><blockquote>«Читайте. Слушайте. Приходите в театр.<br/>Оставайтесь в этой истории.»</blockquote>
@@ -186,7 +202,7 @@ function App(){
   </main>
   <footer>© {new Date().getFullYear()} Анастасия Алексеевна <span>·</span> Литературное пространство</footer>
   <AnimatePresence>{book&&<Modal onClose={()=>setBook(null)}><p className="eyebrow">ОТРЫВОК</p><h2>{book.title}</h2><p>{book.excerpt}</p><hr/><p>Выберите формат электронной книги:</p><div className="format-buttons"><button onClick={()=>alert('OK')}>EPUB</button><button onClick={()=>alert('OK')}>PDF</button><button onClick={()=>alert('OK')}>MOBI</button></div><button className="btn primary full" onClick={()=>alert('Для оплаты свяжитесь с нами по адресу annanainfa@gmail.com')}>Перейти к оплате · {book.price}</button></Modal>}{form&&<Modal onClose={()=>{setForm(false);setSent(false)}}><p className="eyebrow">КОНТАКТ</p><h2>Связаться с автором</h2>{sent?<p className="success">Спасибо! Заявка подготовлена к отправке.</p>:<form onSubmit={e=>{e.preventDefault();setSent(true)}}><input required placeholder="Имя и фамилия"/><input required type="email" placeholder="E-mail"/><input placeholder="Телефон"/><select defaultValue=""><option value="" disabled>Удобный способ связи</option><option>Email</option><option>Телефон</option><option>Telegram</option></select><textarea required rows="5" placeholder="Описание идеи / истории"></textarea><button className="btn primary full">Отправить заявку</button></form>}</Modal>}</AnimatePresence>
- </div>
+ </div>);
 }
 function Modal({children,onClose}){return <motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>e.target===e.currentTarget&&onClose()}><motion.div className="modal" initial={{y:30,opacity:0}} animate={{y:0,opacity:1}} exit={{y:30,opacity:0}}><button className="close" onClick={onClose}>×</button>{children}</motion.div></motion.div>}
 createRoot(document.getElementById('root')).render(<App/>);
